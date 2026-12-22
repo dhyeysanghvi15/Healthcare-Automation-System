@@ -1,99 +1,30 @@
-# Office-Automation-System-for-Pediatric-Doctor-s-Office
+# Pediatric office workflow application
 
-## Overview
+A JavaFX desktop application for patient, nurse and physician workflows. The project separates the user interface, domain objects and database access so each role can work with the same local SQLite records.
 
-Doctor's Office Automation Application for Nurse, Doctor & Patient.
+## Explore the code
 
-## Requirements
+- [Application entry point](src/ui/main.java) starts the JavaFX interface.
+- [Data access objects](src/dao/) handle database operations for visits, prescriptions and patient information.
+- [Database connector](src/db/DatabaseConnector.java) opens `database/th43.db` relative to the working directory.
 
-- Java Development Kit (JDK)
-- Eclipse IDE (or any Java IDE of your choice)
-- SQLite DB Browser (for database management)
-- [sqlite-jdbc-3.45.2.0.jar](lib/sqlite-jdbc-3.45.2.0.jar)
+## Run locally
 
-## Installation
+Use a disposable copy of the database and fictional data. This is a desktop prototype for demonstrating workflows.
 
-1. Clone the repository.
-2. Open Eclipse IDE.
-3. Import the project into Eclipse.
-4. Make sure to include `sqlite-jdbc-3.45.2.0.jar`,`sIf4j-simple-2.0.12.jar` and `sif4j-api-2.0.12.jar` in the project build path.
-5. Ensure SQLite DB Browser is installed for managing the database.
-
-## Usage
-
-1. Compile and run `main.java` to start the application.
-2. Use the login interface to authenticate.
-3. Based on the role (Nurse, Doctor, or Patient), the respective dashboard or portal will be displayed.
-4. Navigate through the application using the provided UI components.
-5. Manage the database using SQLite DB Browser as needed.
-
-## Structure
-
-```
-th43/
-│
-├── src/
-│   ├── db/
-│   │   └── DatabaseConnector.java
-│   │
-│   ├── dao/ 
-│   │   ├── AllergyDAO.java
-│   │   ├── PatientDAO.java
-│   │   ├── PrescriptionDAO.java
-│   │   ├── VisitDAO.java
-│   │   ├── PatientDAO.java
-│   │   ├── MessageDAO.java
-│   │   ├── HealthIssueDAO.java
-│   │   └── ImmunizationDAO.java       
-│   │
-│   ├── model/
-│   │   ├── Allergy.java
-│   │   ├── Patient.java
-│   │   ├── Prescription.java
-│   │   ├── Visit.java
-│   │   ├── Patient.java
-│   │   ├── Message.java
-│   │   ├── HealthIssue.java
-│   │   └── Immunization.java   
-│   │
-│   ├── ui/
-│   │   ├── main.java
-│   │   ├── PatientDetailScreen.java
-│   │   ├── NurseViewScreen.java
-│   │   ├── NurseDocDashboardScreen.java
-│   │   ├── MessagesScreen.java
-│   │   ├── Health|ssueListScreen.java
-│   │   ├── AllergyEditScreen.java
-│   │   ├── Health|ssueEditScreen.java
-│   │   ├── DoctorViewScreen.java
-│   │   ├── AllergyListScreen.java
-│   │   ├── VisitListScreen.java
-│   │   ├── VisitEditScreen.java
-│   │   ├── SuccessfulLogin.java
-│   │   ├── PrescriptionListScreen.java
-│   │   ├── PrescriptionEditScreen.java
-│   │   ├── PatientViewScreen.java
-│   │   ├── PatientRegistration.java
-│   │   ├── PatientListScreen.java
-│   │   └── PatientEditScreen.java
-│   │
-│   └── util/
-│       ├── module-info.java
-│       └── UlHelper.java
-│
-├── lib/
-│   ├── sif4j-api-2.0.12.jar
-│   ├── sIf4j-simple-2.0.12.jar
-│   └── sqlite-jdbc-3.45.2.0.jar
-│
-└── database/
-    └── th43.db
- 
+```bash
+git clone https://github.com/dhyeysanghvi15/Healthcare-Automation-System.git
+cd Healthcare-Automation-System
 ```
 
-## Database
+1. Import the repository as an existing Eclipse project. Configure JDK 21 and JavaFX 21 to match [the Eclipse classpath](.classpath).
+2. Resolve the JavaFX library on your machine and check that SQLite JDBC 3.45.2.0, SLF4J API 2.0.12 and SLF4J Simple 2.0.12 are on the build path.
+3. Set the working directory to the project root. Confirm that `database/th43.db` exists before starting the app.
+4. Launch `ui.main`. With a configured test account, verify that signing in opens the appropriate role dashboard. DB Browser for SQLite is optional for inspecting a local copy.
 
-The SQLite database file `th43.db` is located in the `database` directory. You can use SQLite DB Browser to manage and view the database schema and data.
+## Scope
+
+SQLite keeps setup local. A deployment for real patient records would require a separate review of authentication, authorization, privacy and audit controls.
 
 ## Contributing
 
